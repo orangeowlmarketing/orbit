@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit: Find B2B Events & Measure Event ROI, Free | by Orange Owl</title>
+<meta name="claude:search" content="Orbit is a free B2B event discovery and event ROI app by Orange Owl. Teams find conferences and trade shows in their niche to attend or sponsor, add them to an event pipeline with prep checklists and booking pace, then log results to rank events by pipeline and ROI. Orange sidebar app interface with tables and KPI cards; data stays in the browser with optional Google Sheets sync.">
+<meta name="description" content="Find B2B conferences and trade shows in your niche to attend or sponsor, track your event pipeline, and measure event ROI without spreadsheets. Free tool by Orange Owl.">
+<meta name="keywords" content="event ROI calculator, B2B events 2027, trade show ROI, conference ROI, event marketing ROI, events to sponsor, SaaS conferences 2027, fintech events 2027, B2B event pipeline, event ROI spreadsheet alternative, Google Sheets event tracker">
+<meta name="author" content="Orange Owl Marketing">
+<meta name="theme-color" content="#F57F2E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbit by Orange Owl">
+<meta property="og:title" content="Orbit: find B2B events worth your budget, then measure their ROI">
+<meta property="og:description" content="Discover events in your niche to attend or sponsor, run your event pipeline and measure ROI. No spreadsheets. Free, by Orange Owl.">
+<meta property="og:image" content="https://orangeowlmarketing.github.io/orbit/assets/og.png">
+<meta property="og:url" content="https://orangeowlmarketing.github.io/orbit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orbit: find B2B events, measure event ROI">
+<meta name="twitter:description" content="Discover events to attend or sponsor, run your event pipeline and measure ROI. Free, by Orange Owl.">
+<meta name="twitter:image" content="https://orangeowlmarketing.github.io/orbit/assets/og.png">
+<link rel="canonical" href="https://orangeowlmarketing.github.io/orbit/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orbit","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Free B2B event discovery and event ROI tracker. Find conferences and trade shows to attend or sponsor, manage your event pipeline and measure ROI without spreadsheets.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://orangeowlmarketing.github.io/orbit/","publisher":{"@type":"Organization","name":"Orange Owl Marketing","url":"https://orangeowl.marketing"}}</script>
+<link rel="icon" type="image/svg+xml" href="assets/orbit-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Orange Owl brand: orange #F57F2E, black, grey #949494, white. App chrome in neutral corporate greys. */
+  :root{
+    --orange:#F57F2E; --orange-dark:#D9661A; --orange-soft:#FEF1E8; --orange-line:#F9CFB1;
+    --ink:#1D2228; --ink-2:#47515E; --muted:#7A8594; --faint:#A3ACB8;
+    --bg:#FAF8F6; --surface:#FFFFFF; --line:#ECE7E2; --line-2:#F3EFEB; --head:#FBF9F7;
+    --side:#F57F2E; --side-2:rgba(255,255,255,.16); --side-ink:#FFFFFF;
+    --good:#16875A; --good-soft:#E3F4EC; --warn:#A86F00; --warn-soft:#FDF3DC;
+    --bad:#C93A3A; --bad-soft:#FBE8E8; --info:#2F6FB3; --info-soft:#E6F0FA; --plan:#5E5A55; --plan-soft:#F1EDE9;
+    --r:8px; --r-sm:6px;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0}
+  body{font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--orange-dark);text-decoration:none} a:hover{text-decoration:underline}
+  button{font:inherit;cursor:pointer}
+  h1,h2,h3{margin:0;letter-spacing:-.2px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* ---------- App shell ---------- */
+  .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:linear-gradient(to right,var(--side) 240px,transparent 240px)}
+  .side{background:var(--side);color:var(--side-ink);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:18px 12px}
+  .side-brand{display:flex;flex-direction:column;gap:2px;padding:2px 10px 0;text-decoration:none;color:#fff}
+  .side-brand:hover{text-decoration:none}
+  .orbit-logo{display:flex;align-items:center;gap:9px}
+  .orbit-mark{width:30px;height:30px;color:#fff;flex:none}
+  .orbit-logo .wm{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1;color:#fff}
+  .side-brand .tl{font-size:12px;font-weight:600;color:rgba(255,255,255,.88);padding-left:1px;margin-top:4px}
+  .powered{display:flex;flex-direction:column;gap:5px;padding:12px 10px 18px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.28);text-decoration:none}
+  .powered:hover{text-decoration:none}
+  .powered small{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:rgba(255,255,255,.75)}
+  .powered img{height:19px;width:auto;align-self:flex-start}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.78);padding:10px 12px 6px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:var(--r-sm);color:var(--side-ink);font-weight:600;font-size:14px;text-decoration:none;position:relative}
+  .nav a svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .nav a:hover{background:var(--side-2);color:#fff;text-decoration:none}
+  .nav a.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .nav a.on svg{color:var(--orange)}
+  .nav .count{margin-left:auto;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.24);color:#fff;border-radius:10px;padding:1px 8px}
+  .nav a.on .count{background:var(--orange-soft);color:var(--orange-dark)}
+  .nav .count.alert,.nav a.on .count.alert{background:var(--ink);color:#fff}
+  .side-foot{margin-top:auto;background:rgba(26,26,26,.13);border-radius:var(--r);padding:14px;color:#fff}
+  .side-foot .btn{background:#fff;border-color:#fff;color:var(--orange-dark)}
+  .side-foot .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .side-foot b{color:#fff;font-size:13.5px;display:block;margin-bottom:4px}
+  .side-foot p{margin:0 0 10px;font-size:12.5px;line-height:1.45}
+  .side-foot a.btn{width:100%;justify-content:center}
+
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;min-height:68px}
+  .topbar .crumb{font-size:12px;color:var(--muted);font-weight:600}
+  .topbar h1{font-size:20px;font-weight:700;line-height:1.25}
+  .topbar .sub{font-size:13px;color:var(--muted)}
+  .top-actions{display:flex;gap:8px;align-items:center;flex:none}
+  .content{padding:24px 28px 48px;max-width:1320px;width:100%}
+
+  /* ---------- Controls ---------- */
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--orange);border-radius:var(--r-sm);padding:8px 14px;font-weight:700;font-size:13.5px;background:var(--orange);color:#fff;white-space:nowrap;text-decoration:none;transition:background .12s,border-color .12s}
+  .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark);text-decoration:none}
+  .btn.secondary{background:var(--surface);color:var(--ink);border-color:#CBD2DA}
+  .btn.secondary:hover{background:var(--head);border-color:#B5BEC9}
+  .btn.danger{background:var(--surface);color:var(--bad);border-color:#E9BDBD}
+  .btn.danger:hover{background:var(--bad-soft)}
+  .btn.link{background:none;border-color:transparent;color:var(--orange-dark);padding-left:4px;padding-right:4px}
+  .btn.link:hover{background:none;text-decoration:underline}
+  .btn.sm{padding:5px 10px;font-size:12.5px}
+  .btn:focus-visible,.nav a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #F7B98C;outline-offset:1px}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  input,select.f{width:100%;margin-top:5px;padding:8px 10px;border:1px solid #CBD2DA;border-radius:var(--r-sm);font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  input:focus,select.f:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px #FDE3D0}
+  .search{position:relative;width:240px}
+  .search input{margin:0;padding-left:32px}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2}
+
+  /* ---------- Panels, KPIs ---------- */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:20px}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+  .panel-h h2{font-size:15px;font-weight:700}
+  .panel-h p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+  .panel-b{padding:16px 18px}
+  .panel-b.flush{padding:0}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+  .grid-2 > .panel{margin-bottom:0}
+  .row-gap{margin-bottom:20px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .kpi .l{font-size:12px;font-weight:600;color:var(--muted)}
+  .kpi .v{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:12.5px;color:var(--ink-2)}
+  .kpi .s b.up{color:var(--good)} .kpi .s b.down{color:var(--bad)}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{background:var(--head);text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr.click{cursor:pointer}
+  tbody tr.click:hover{background:#FAFBFC}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nowrap{white-space:nowrap}
+  .right{text-align:right;white-space:nowrap}
+  .ev-name{font-weight:700;color:var(--ink)}
+  .ev-meta{color:var(--muted);font-size:12.5px}
+  .muted{color:var(--muted)}
+  .rank{width:24px;height:24px;border-radius:50%;background:var(--plan-soft);color:var(--ink-2);display:inline-grid;place-items:center;font-weight:700;font-size:12px}
+  .rank.r1{background:var(--orange);color:#fff}
+  .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.5}
+  .tag.good{background:var(--good-soft);color:var(--good)}
+  .tag.warn{background:var(--warn-soft);color:var(--warn)}
+  .tag.bad{background:var(--bad-soft);color:var(--bad)}
+  .tag.plan{background:var(--plan-soft);color:var(--plan)}
+  .tag.info{background:var(--info-soft);color:var(--info)}
+  .chipline{display:flex;flex-wrap:wrap;gap:4px}
+  .chipline span{font-size:11.5px;font-weight:600;background:var(--plan-soft);color:var(--ink-2);padding:1px 7px;border-radius:4px}
+  .bar{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden;min-width:60px}
+  .bar i{display:block;height:100%;background:var(--orange);border-radius:99px}
+  .bar.dim i{opacity:.45}
+  .barcell{display:flex;align-items:center;gap:10px}
+  .barcell .bar{flex:1}
+  .empty-row{padding:28px;text-align:center;color:var(--muted)}
+
+  /* Toolbar */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid #CBD2DA;border-radius:var(--r-sm);overflow:hidden}
+  .seg button{border:0;background:#fff;padding:6px 14px;font-weight:600;font-size:13px;color:var(--ink-2)}
+  .seg button+button{border-left:1px solid #CBD2DA}
+  .seg button.on{background:var(--ink);color:#fff}
+  .seg button .c{opacity:.7;margin-left:5px;font-weight:600}
+
+  /* Attention list */
+  .alist{display:flex;flex-direction:column}
+  .aitem{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line-2)}
+  .aitem:last-child{border-bottom:0}
+  .aitem .ic{width:8px;height:8px;border-radius:50%;flex:none}
+  .aitem .ic.results{background:var(--orange)} .aitem .ic.checkin{background:var(--info)} .aitem .ic.soon{background:var(--bad)}
+  .aitem .t{flex:1;font-size:13.5px}
+  .aitem .t span{color:var(--muted)}
+
+  /* Insights */
+  .ins{list-style:none;margin:0;padding:0}
+  .ins li{padding:12px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px;display:flex;gap:10px}
+  .ins li:last-child{border-bottom:0}
+  .ins li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);margin-top:7px;flex:none}
+
+  /* Stepper */
+  .step{display:inline-flex;border:1px solid #CBD2DA;border-radius:var(--r-sm);overflow:hidden;flex:none}
+  .step button{border:0;background:#fff;width:28px;height:28px;font-weight:700;font-size:15px;color:var(--ink);line-height:1}
+  .step button+button{border-left:1px solid #CBD2DA}
+  .step button:hover{background:var(--head)}
+  .overdue{color:var(--bad);font-weight:700}
+
+  /* Onboarding */
+  .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .stepc{padding:20px 22px;border-right:1px solid var(--line-2)}
+  .stepc:last-child{border-right:0}
+  .stepc .sn{width:26px;height:26px;border-radius:50%;background:var(--orange-soft);color:var(--orange-dark);display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:10px}
+  .stepc h3{font-size:15px;margin-bottom:4px}
+  .stepc p{margin:0 0 14px;color:var(--ink-2);font-size:13px}
+
+  /* Discover */
+  .disc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+  .filters{position:sticky;top:88px}
+  .fgroup{padding:14px 18px;border-bottom:1px solid var(--line-2)}
+  .fgroup:last-child{border-bottom:0}
+  .fgroup h3{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+  label.check{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;color:var(--ink);padding:4px 0;cursor:pointer}
+  label.check input{width:15px;height:15px;margin:0;accent-color:var(--orange)}
+  .take{color:var(--ink-2);font-size:12.5px;margin-top:2px;max-width:520px}
+
+  /* Settings rows */
+  .setrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+  .setrow:last-child{border-bottom:0}
+  .setrow b{display:block;font-size:14px}
+  .setrow p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .setrow select.f{width:180px;margin:0}
+
+  /* Brand hero (empty state) */
+  .hero{background:var(--orange);color:#fff;border-radius:var(--r);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}
+  .hero h2{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-bottom:6px}
+  .hero p{margin:0;color:#FFF4EC;max-width:600px;font-size:14.5px}
+  .hero-mark .orbit-mark{width:84px;height:84px;color:#fff;opacity:.95}
+  .ins-title{display:flex;align-items:center;gap:8px}
+  .ins-title img{height:20px;width:auto}
+
+  /* Save status chip */
+  .savechip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-2);padding:6px 10px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+  .savechip:hover{text-decoration:none;background:var(--head)}
+  .savechip i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+  .savechip.ok i{background:var(--good)} .savechip.busy i{background:var(--warn)} .savechip.err i{background:var(--bad)}
+  .savechip.err{color:var(--bad);border-color:#E9BDBD}
+
+  /* Banner */
+  .banner{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;background:var(--orange-soft);border:1px solid var(--orange-line);border-radius:var(--r);padding:14px 18px;margin-bottom:20px}
+  .banner b{display:block}
+  .banner .r{display:flex;gap:8px}
+
+  /* Sync & link */
+  .setrow .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-top:6px}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+  .status.ok{color:var(--good)} .status.ok i{background:var(--good)}
+  .status.err{color:var(--bad)} .status.err i{background:var(--bad)}
+  .linkbox{padding:0 18px 16px;display:grid;gap:10px}
+  .linkbox .row{display:flex;gap:8px}
+  .linkbox input{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--ink-2)}
+  .note{font-size:12.5px;color:var(--muted);margin:0}
+  .note.warn{color:var(--warn)}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:40;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;background:rgba(17,20,24,.45);overflow-y:auto}
+  .modal.on{display:flex}
+  .modal-card{background:var(--surface);border-radius:var(--r);width:min(680px,100%);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+  .modal-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .modal-h h2{font-size:18px}
+  .modal-h p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .modal-b{padding:18px 22px}
+  .modal-f{padding:12px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:var(--head);border-radius:0 0 var(--r) var(--r)}
+  ol.steps{margin:0 0 16px;padding-left:20px;display:grid;gap:9px;font-size:13.5px}
+  ol.steps li::marker{font-weight:700;color:var(--orange-dark)}
+  pre.code{background:#1A1A1A;color:#E9E5E1;border-radius:var(--r-sm);padding:12px 14px;font-size:11.5px;line-height:1.5;max-height:180px;overflow:auto;margin:8px 0 0;white-space:pre}
+  .err-msg{color:var(--bad);font-size:13px;font-weight:600;min-height:18px;margin-top:10px}
+
+  /* About / FAQ (static, crawlable) */
+  .about{margin-top:12px;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+  .about h2{font-size:16px;margin-bottom:6px}
+  .about > p{margin:0 0 14px;color:var(--ink-2);max-width:900px}
+  .about .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+  .about .flow div{border:1px solid var(--line-2);border-radius:var(--r-sm);padding:12px 14px;background:var(--head)}
+  .about .flow b{display:block;font-size:13.5px;margin-bottom:2px}
+  .about .flow b span{color:var(--orange-dark);margin-right:6px}
+  .about .flow p{margin:0;font-size:12.5px;color:var(--ink-2)}
+  .about h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:4px 0 6px}
+  .about details{border-top:1px solid var(--line-2);padding:10px 0}
+  .about summary{cursor:pointer;font-weight:700;font-size:13.5px}
+  .about details p{margin:6px 0 0;color:var(--ink-2);font-size:13.5px;max-width:900px}
+  .about .credit{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .about .credit img{height:18px}
+  .pick{display:inline-flex;gap:6px}
+
+  /* ---------- Record panel ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(17,20,24,.42);display:none;z-index:20}
+  .scrim.on{display:block}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:var(--surface);z-index:21;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(0,0,0,.08)}
+  .drawer.on{transform:none}
+  .rec-h{padding:16px 22px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .rec-h .crumb{font-size:12px;color:var(--muted);font-weight:600}
+  .rec-h h2{font-size:19px;font-weight:700;margin-top:2px}
+  .x{background:none;border:1px solid transparent;border-radius:var(--r-sm);font-size:22px;line-height:1;color:var(--muted);width:34px;height:34px}
+  .x:hover{background:var(--head);border-color:var(--line)}
+  .verdict{margin:14px 22px 0;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+  .verdict.good{border-left:4px solid var(--good)} .verdict.warn{border-left:4px solid var(--warn)} .verdict.bad{border-left:4px solid var(--bad)} .verdict.plan{border-left:4px solid var(--faint)}
+  .verdict .vt{font-size:13px;color:var(--ink-2);margin-top:4px}
+  .verdict .stats{display:flex;gap:18px}
+  .verdict .stats div{text-align:right}
+  .verdict .stats small{display:block;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
+  .verdict .stats strong{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .verdict .range{grid-column:1/-1;font-size:12px;color:var(--muted);border-top:1px solid var(--line-2);padding-top:8px}
+  .rec-tabs{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--line);margin-top:14px}
+  .rec-tabs button{border:0;background:none;padding:10px 12px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .rec-tabs button:hover{color:var(--ink)}
+  .rec-tabs button.on{color:var(--ink);border-bottom-color:var(--orange)}
+  .rec-tabs button .c{font-size:11.5px;background:var(--plan-soft);border-radius:8px;padding:0 6px;margin-left:5px}
+  .drawer-b{padding:20px 22px;overflow-y:auto;flex:1}
+  .drawer-f{padding:12px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;background:var(--head)}
+  .drawer-f .r{display:flex;gap:8px}
+  fieldset{border:0;padding:0;margin:0}
+  fieldset[hidden]{display:none}
+  .sec{font-size:13px;font-weight:700;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-bottom:22px}
+  .fgrid .full{grid-column:1/-1}
+  .checklist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r)}
+  label.task{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--line-2);font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer}
+  label.task:last-child{border-bottom:0}
+  label.task:hover{background:#FAFBFC}
+  label.task input{width:15px;height:15px;margin:2px 0 0;accent-color:var(--orange);flex:none}
+  label.task .due{margin-left:auto;white-space:nowrap;font-size:12px;color:var(--muted);padding-left:10px}
+  label.task.done .t{text-decoration:line-through;color:var(--muted)}
+  label.task.late .due{color:var(--bad);font-weight:700}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r-sm);font-weight:600;font-size:13.5px;transition:transform .2s;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+  .toast:not(.on){visibility:hidden;transition:transform .2s,visibility 0s .2s}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1100px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-2{grid-template-columns:minmax(0,1fr)}
+    .grid-2 > .panel{margin-bottom:20px}
+    .disc{grid-template-columns:minmax(0,1fr)}
+    .filters{position:static}
+  }
+  @media (max-width:860px){
+    .app{grid-template-columns:minmax(0,1fr)}
+    .app{background:none}
+    .hero{flex-direction:column;align-items:flex-start;padding:20px}
+    .hero-mark{display:none}
+    .savechip span{display:none}
+    .setrow{flex-wrap:wrap}
+    .setrow .acts{justify-content:flex-start}
+    .side{position:sticky;top:0;z-index:10;height:auto;padding:10px 12px 8px;gap:8px}
+    .side-brand{border:0;margin:0;padding:0 4px;flex-direction:row;align-items:center;justify-content:space-between}
+    .orbit-mark{width:24px;height:24px}
+    .orbit-logo .wm{font-size:21px}
+    .side-brand .tl{display:none}
+    .powered{display:none}
+    .nav-label,.side-foot{display:none}
+    .nav{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{flex:none;padding:7px 11px;white-space:nowrap;font-size:13px}
+    .nav a.on::before{display:none}
+    .nav .count{display:none}
+    .topbar{position:static;padding:14px 16px;flex-wrap:wrap}
+    .content{padding:16px 14px 40px}
+    .steps3{grid-template-columns:minmax(0,1fr)}
+    .about .flow{grid-template-columns:minmax(0,1fr)}
+    .stepc{border-right:0;border-bottom:1px solid var(--line-2)}
+    .hide-sm{display:none}
+    .search{width:100%}
+    .fgrid{grid-template-columns:1fr}
+    .verdict{grid-template-columns:minmax(0,1fr)}
+    .verdict .stats div{text-align:left}
+    tbody td,thead th{padding-left:10px;padding-right:10px}
+  }
+  @media (max-width:520px){ .topbar h1{font-size:18px} .kpi{padding:12px 14px} .kpi .v{font-size:21px} .aitem{flex-wrap:wrap} .aitem .t{flex-basis:calc(100% - 20px)} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <a class="side-brand" href="#overview" aria-label="Orbit home">
+      <span class="orbit-logo"><svg class="orbit-mark" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7.5" transform="rotate(-25 20 20)" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="currentColor"/><circle cx="31.75" cy="10.4" r="3.3" fill="currentColor"/></svg><span class="wm">Orbit</span></span>
+      <span class="tl">B2B event discovery &amp; ROI</span>
+    </a>
+    <a class="powered" href="https://orangeowl.marketing" target="_blank" rel="noopener"><small>Powered by</small><img src="assets/orange-owl-logo-white.svg" alt="Orange Owl"></a>
+    <nav class="nav" aria-label="Main">
+      <div class="nav-label">Workspace</div>
+      <a href="#overview" data-nav="overview"><svg viewBox="0 0 24 24"><path d="M3 3h7v8H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 15h7v6H3z"/></svg>Overview<span class="count" id="cnt-overview"></span></a>
+      <a href="#discover" data-nav="discover"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discover</a>
+      <a href="#pipeline" data-nav="pipeline"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pipeline<span class="count" id="cnt-pipeline"></span></a>
+      <a href="#results" data-nav="results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ROI &amp; results<span class="count" id="cnt-results"></span></a>
+      <div class="nav-label">Account</div>
+      <a href="#data" data-nav="data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>Data &amp; settings</a>
+    </nav>
+    <div class="side-foot">
+      <b>Need help with events?</b>
+      <p>Orange Owl plans and runs B2B events end to end, from ABM outreach to post-event nurture.</p>
+      <a class="btn sm" href="https://calendly.com/orangeowlhq/consultation" target="_blank" rel="noopener">Schedule a call</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumb">Orbit</div>
+        <h1 id="pgTitle">Overview</h1>
+        <div class="sub" id="pgSub"></div>
+      </div>
+      <div class="top-actions">
+        <a class="savechip" id="saveChip" href="#data" title="Where your data is saved"><i></i><span>Saved in this browser</span></a>
+        <button class="btn" data-add>+ Create event</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div id="banner"></div>
+      <section data-page="overview" id="pg-overview"></section>
+
+      <section data-page="results" hidden>
+        <div class="panel">
+          <div class="toolbar">
+            <div class="seg" id="evTabs" role="tablist"></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="evSearch" type="search" placeholder="Search events" aria-label="Search events"></label>
+              <button class="btn secondary" data-export-csv>Export CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="evTable"></div>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin:0">Completed events are ranked by pipeline sourced ÷ total cost. Aim for 5× or more. Planned events show the likely forecast.</p>
+      </section>
+
+      <section data-page="pipeline" hidden id="pg-upcoming"></section>
+
+      <section data-page="discover" hidden>
+        <div class="disc">
+          <div class="panel filters" id="discFilters"></div>
+          <div class="panel" id="discResults"></div>
+        </div>
+      </section>
+
+      <section data-page="data" hidden>
+        <div class="panel">
+          <div class="panel-h"><div><h2>Preferences</h2></div></div>
+          <div class="setrow"><div><b>Currency</b><p>Used for all costs, pipeline and revenue figures.</p></div>
+            <select class="f" id="currency" aria-label="Currency">
+              <option value="USD">USD ($)</option><option value="INR">INR (₹)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="AED">AED</option><option value="SGD">SGD</option><option value="AUD">AUD</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><div><h2>Sync &amp; backup</h2><p>By default your events are saved in this browser only. Use one of these so you never lose them and can open them on any device.</p></div></div>
+          <div class="setrow">
+            <div><b>Google Sheets sync <span class="tag good" style="margin-left:4px">Recommended</span></b><p>Every change saves automatically to a Google Sheet you own. Restore on any device.</p><div id="syncStatus"></div></div>
+            <div class="acts" id="syncActs"></div>
+          </div>
+          <div class="setrow">
+            <div><b>Save link</b><p>Pack all your events into one link. Bookmark it or email it to yourself, then open it on any device to load your events.</p></div>
+            <div class="acts"><button class="btn secondary" id="makeLink">Create save link</button></div>
+          </div>
+          <div id="linkBox"></div>
+          <div class="setrow"><div><b>Download backup</b><p>Everything, as a JSON file you can import later.</p></div><button class="btn secondary" id="exportJson">Download backup</button></div>
+          <div class="setrow"><div><b>Import backup</b><p>Restore from a backup file. This replaces the events in this browser.</p></div><button class="btn secondary" id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json" hidden></div>
+          <div class="setrow"><div><b>Export to CSV</b><p>Event costs, plans and results for spreadsheets or your CRM.</p></div><button class="btn secondary" data-export-csv>Export CSV</button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><div><h2>Workspace</h2></div></div>
+          <div class="setrow"><div><b>Load sample data</b><p>Six example events, so you can explore every feature. Replaces current events.</p></div><button class="btn secondary" data-sample>Load sample data</button></div>
+          <div class="setrow"><div><b>Clear all events</b><p>Permanently removes every event from this browser.</p></div><button class="btn danger" id="resetBtn">Clear all events</button></div>
+        </div>
+        <p class="muted" style="font-size:12.5px">Orbit is free, and built by <a href="https://orangeowl.marketing" target="_blank" rel="noopener">Orange Owl Marketing</a>. Orange Owl never sees your data: it stays in this browser, in your save links, and in your own Google Sheet if you connect one.</p>
+      </section>
+      <section class="about" id="about" aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle">About Orbit: B2B event discovery and event ROI, without spreadsheets</h2>
+        <p>Orbit is a free tool from Orange Owl Marketing for B2B marketing and sales teams. Find conferences, trade shows and summits in your niche to attend or sponsor, put them in your event pipeline, prep with a proven playbook, and measure pipeline and ROI after every event. No event ROI spreadsheet to build or maintain.</p>
+        <div class="flow">
+          <div><b><span>1</span>Discover</b><p>Verified SaaS, fintech, edtech and martech events in India and the US, matched to your niche and buyers.</p></div>
+          <div><b><span>2</span>Pipeline</b><p>Add an event to attend or sponsor. Get a go/no-go forecast, break-even meetings and a dated prep checklist.</p></div>
+          <div><b><span>3</span>Participate</b><p>Track meetings booked against your target, with pace alerts as event day approaches.</p></div>
+          <div><b><span>4</span>Measure ROI</b><p>Log meetings, pipeline and revenue. Orbit ranks every event by pipeline ÷ cost and checks in at 30, 60 and 90 days.</p></div>
+        </div>
+        <h3>FAQ</h3>
+        <details><summary>How does Orbit calculate event ROI?</summary><p>Orbit adds up every cost (ticket, booth or sponsorship, travel, collateral and staff time) and compares it with the pipeline and revenue the event sourced. The main score is pipeline ÷ total cost, and 5× or more is a strong B2B benchmark. ROI is (closed-won revenue − cost) ÷ cost. Before an event, the forecast is expected meetings × meeting-to-opportunity rate × average deal size, adjusted by your own track record.</p></details>
+        <details><summary>Do I still need an event ROI spreadsheet?</summary><p>No. Orbit replaces the spreadsheet with forecasts, checklists, reminders and a ranked leaderboard. If your team lives in spreadsheets, connect your own Google Sheet and Orbit keeps it up to date automatically.</p></details>
+        <details><summary>Where is my data stored?</summary><p>In your browser. You can sync it to a Google Sheet you own, create a save link or download a backup. There's no sign-up, and Orange Owl never sees your data.</p></details>
+        <details><summary>Which events does Orbit list?</summary><p>A curated list of B2B events for SaaS, fintech, edtech, martech and enterprise tech in India and the United States. Each event shows its dates, a source link and whether the dates are confirmed. Know an event we're missing? Suggest it on GitHub or email growth@orangeowl.marketing.</p></details>
+        <details><summary>Is Orbit really free?</summary><p>Yes. Orbit is free and open source under the MIT license. It's built by Orange Owl, an ROI-focused B2B marketing agency. If you'd like help planning or running events, <a href="https://calendly.com/orangeowlhq/consultation" target="_blank" rel="noopener">schedule a call</a>.</p></details>
+        <div class="credit">Orbit is built by <img src="assets/orange-owl-logo.svg" alt="Orange Owl"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Record panel -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="drawerTitle">
+  <div class="rec-h">
+    <div><div class="crumb" id="drawerCrumb">Events</div><h2 id="drawerTitle">New event</h2></div>
+    <button class="x" id="closeDrawer" aria-label="Close">×</button>
+  </div>
+  <div id="verdictBox"></div>
+  <nav class="rec-tabs" id="recTabs">
+    <button type="button" data-tab="details" class="on">Details &amp; cost</button>
+    <button type="button" data-tab="plan">Plan</button>
+    <button type="button" data-tab="prep">Prep checklist<span class="c" id="prepCount"></span></button>
+    <button type="button" data-tab="results">Results</button>
+  </nav>
+  <form class="drawer-b" id="form" autocomplete="off">
+    <fieldset data-pane="details">
+      <div class="sec">Event</div>
+      <div class="fgrid">
+        <label class="full">Event name<input name="name" required placeholder="e.g. SaaStr AI Annual 2027"></label>
+        <label>Type
+          <select class="f" name="type">
+            <option>Trade show / booth</option><option>Conference (attend)</option><option>Sponsorship</option><option>Webinar</option><option>Own event / roundtable</option><option>Field / dinner event</option><option>Virtual summit</option>
+          </select>
+        </label>
+        <label>Event date<input type="date" name="date" required></label>
+      </div>
+      <div class="sec">Total cost</div>
+      <p class="hint">Include everything. Teams usually forget travel and staff time.</p>
+      <div class="fgrid">
+        <label>Ticket / booth / sponsorship<input type="number" min="0" step="any" name="cSponsor" placeholder="0"></label>
+        <label>Travel &amp; stay<input type="number" min="0" step="any" name="cTravel" placeholder="0"></label>
+        <label>Swag, collateral &amp; design<input type="number" min="0" step="any" name="cSwag" placeholder="0"></label>
+        <label>Staff time &amp; other<input type="number" min="0" step="any" name="cOther" placeholder="0"></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-pane="plan" hidden>
+      <div class="sec">Forecast inputs</div>
+      <p class="hint" id="presetHint">Your best guess. You'll compare it against what really happened.</p>
+      <div class="fgrid">
+        <label>Expected qualified meetings<input type="number" min="0" step="1" name="pMeetings" placeholder="e.g. 25"></label>
+        <label>Meeting → opportunity %<input type="number" min="0" max="100" step="any" name="pOppRate" placeholder="e.g. 30"></label>
+        <label>Average deal size (ACV)<input type="number" min="0" step="any" name="dealSize" placeholder="e.g. 20000"></label>
+        <label>Opportunity win rate %<input type="number" min="0" max="100" step="any" name="winRate" placeholder="e.g. 20"></label>
+      </div>
+      <div class="sec">Booking progress</div>
+      <div class="fgrid">
+        <label>Meetings booked so far<input type="number" min="0" step="1" name="mBooked" placeholder="0"></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-pane="prep" hidden>
+      <div class="sec">Prep checklist</div>
+      <p class="hint">Orange Owl's event playbook, dated back from your event day.</p>
+      <div class="checklist" id="checklist"></div>
+    </fieldset>
+
+    <fieldset data-pane="results" hidden>
+      <div class="sec">Actual results</div>
+      <p class="hint">Fill these in after the event, then update them at 30, 60 and 90 days. Pipeline keeps growing after you're home.</p>
+      <div class="fgrid">
+        <label>Qualified meetings held<input type="number" min="0" step="1" name="aMeetings"></label>
+        <label>Opportunities created<input type="number" min="0" step="1" name="aOpps"></label>
+        <label>Pipeline sourced<input type="number" min="0" step="any" name="aPipeline"></label>
+        <label>Closed-won revenue<input type="number" min="0" step="any" name="aWon"></label>
+        <label class="full">Notes and learnings<input name="notes" placeholder="e.g. Booth location was poor; the dinner drove most meetings"></label>
+      </div>
+    </fieldset>
+  </form>
+  <div class="drawer-f">
+    <button class="btn danger" id="deleteBtn" type="button">Delete</button>
+    <div class="r"><button class="btn secondary" type="button" id="cancelBtn">Cancel</button><button class="btn" id="saveBtn" type="button">Save event</button></div>
+  </div>
+</aside>
+
+<div class="modal" id="sheetsModal" role="dialog" aria-modal="true" aria-labelledby="sheetsTitle">
+  <div class="modal-card">
+    <div class="modal-h"><div><h2 id="sheetsTitle">Connect Google Sheets</h2><p>About 3 minutes, once. Your data goes straight to a sheet you own.</p></div><button class="x" data-close-modal aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <ol class="steps">
+        <li>Create a new Google Sheet: <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new ↗</a></li>
+        <li>In the sheet, open <b>Extensions → Apps Script</b>. Delete the sample code and paste this script:
+          <pre class="code" id="gsPreview"></pre>
+          <button class="btn secondary sm" id="copyScript" style="margin-top:8px">Copy script</button></li>
+        <li>In the script, change <b>SECRET</b> to your own passphrase, then click <b>Save</b>.</li>
+        <li>Click <b>Deploy → New deployment</b>, choose type <b>Web app</b>. Set <i>Execute as</i>: <b>Me</b>, <i>Who has access</i>: <b>Anyone</b>. Click Deploy, approve access, and copy the <b>Web app URL</b>.</li>
+        <li>Paste the URL and your passphrase here:</li>
+      </ol>
+      <div class="fgrid" style="margin-bottom:6px">
+        <label class="full">Web app URL<input id="gsUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <label class="full">Passphrase (the SECRET you set)<input id="gsSecret" type="password" autocomplete="off"></label>
+      </div>
+      <p class="note">"Anyone" access lets Orbit reach your sheet without a login. Requests still need your passphrase, so keep the URL and passphrase private.</p>
+      <div class="err-msg" id="gsErr"></div>
+    </div>
+    <div class="modal-f"><button class="btn secondary" data-close-modal>Cancel</button><button class="btn" id="gsConnect">Connect &amp; sync</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="text/plain" id="gsCode">/**
+ * Orbit by Orange Owl: Google Sheets sync
+ *
+ * Paste this into Extensions → Apps Script in your own Google Sheet,
+ * set SECRET below, then Deploy → New deployment → Web app
+ * (Execute as: Me · Who has access: Anyone). Paste the Web app URL and
+ * your passphrase into Orbit's Data & settings page.
+ *
+ * Your data goes straight from your browser to this sheet. Keep the URL and
+ * passphrase private: together they allow reading and writing planner data.
+ */
+const SECRET = 'change-me-to-a-long-random-passphrase';
+
+function doPost(e) {
+  let req;
+  try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'Bad request' }); }
+  if (SECRET.indexOf('change-me') === 0) return out_({ ok: false, error: 'Set your own SECRET passphrase in the script first' });
+  if (!req || req.secret !== SECRET) return out_({ ok: false, error: 'Wrong passphrase' });
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (req.action === 'ping') return out_({ ok: true, sheet: ss.getName() });
+  if (req.action === 'pull') return out_({ ok: true, state: readData_(ss) });
+  if (req.action === 'push') {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      writeEvents_(ss, req.rows || []);
+      writeData_(ss, req.state || {});
+    } finally { lock.releaseLock(); }
+    return out_({ ok: true, savedAt: new Date().toISOString() });
+  }
+  return out_({ ok: false, error: 'Unknown action' });
+}
+
+function doGet() {
+  return out_({ ok: true, info: 'Orbit sync is running. Use Orbit to sync.' });
+}
+
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function sheet_(ss, name) {
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+
+// Human-readable table of events (rebuilt on every sync)
+function writeEvents_(ss, rows) {
+  const sh = sheet_(ss, 'Events');
+  sh.clear();
+  if (!rows.length) return;
+  sh.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+  sh.getRange(1, 1, 1, rows[0].length).setFontWeight('bold').setBackground('#F57F2E').setFontColor('#FFFFFF');
+  sh.setFrozenRows(1);
+  sh.autoResizeColumns(1, rows[0].length);
+}
+
+// Full planner state for restoring on other devices (hidden sheet, base64 chunks)
+function writeData_(ss, state) {
+  const sh = sheet_(ss, '_planner_data');
+  sh.clear();
+  const b64 = Utilities.base64EncodeWebSafe(JSON.stringify(state), Utilities.Charset.UTF_8);
+  const chunks = [];
+  for (let i = 0; i < b64.length; i += 40000) chunks.push(['x' + b64.slice(i, i + 40000)]); // 'x' prefix keeps cells plain text
+  if (chunks.length) sh.getRange(1, 1, chunks.length, 1).setValues(chunks);
+  if (ss.getSheets().length > 1 && !sh.isSheetHidden()) sh.hideSheet();
+}
+
+function readData_(ss) {
+  const sh = ss.getSheetByName('_planner_data');
+  if (!sh || sh.getLastRow() === 0) return null;
+  const b64 = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(function (r) { return String(r[0]).slice(1); }).join('');
+  const json = Utilities.newBlob(Utilities.base64DecodeWebSafe(b64)).getDataAsString('UTF-8');
+  return JSON.parse(json);
+}
+</script>
+<script src="events.js"></script>
+<script>
+(() => {
+  const KEY = 'oo-event-roi-v1';
+  const CHECKINS = [30, 60, 90];
+  const DAY = 864e5;
+
+  // Starting assumptions per format. Users can overwrite them.
+  const PRESETS = {
+    'Trade show / booth':     { pMeetings: 30, pOppRate: 25 },
+    'Conference (attend)':    { pMeetings: 10, pOppRate: 30 },
+    'Sponsorship':            { pMeetings: 20, pOppRate: 20 },
+    'Webinar':                { pMeetings: 8,  pOppRate: 15 },
+    'Own event / roundtable': { pMeetings: 10, pOppRate: 40 },
+    'Field / dinner event':   { pMeetings: 8,  pOppRate: 45 },
+    'Virtual summit':         { pMeetings: 10, pOppRate: 15 },
+  };
+  // Prep playbook: d = days relative to event day
+  const BASE_TASKS = [
+    { id:'goal',      d:-42, t:'Set the goal: target meetings and pipeline' },
+    { id:'tal',       d:-35, t:'Build a target account list (top 30–50 accounts attending or nearby)' },
+    { id:'outreach',  d:-28, t:'Start outreach to target accounts (email and LinkedIn)' },
+    { id:'slots',     d:-21, t:'Reserve meeting slots or space, and share a booking link' },
+    { id:'brief',     d:-10, t:'Brief the team: talk track, qualifying questions, who covers what' },
+    { id:'confirm',   d:-3,  t:'Confirm every booked meeting and send reminders' },
+    { id:'templates', d:-2,  t:'Prepare follow-up emails and a lead-capture sheet' },
+    { id:'follow',    d:1,   t:'Follow up hot leads within 24 hours' },
+    { id:'log',       d:3,   t:'Log results in Orbit' },
+  ];
+  const TYPE_TASKS = {
+    'Trade show / booth':     [{ id:'booth',  d:-30, t:'Lock booth design, demo and collateral' }],
+    'Sponsorship':            [{ id:'list',   d:-35, t:'Negotiate attendee-list access and speaking slots' }],
+    'Webinar':                [{ id:'promo',  d:-21, t:'Promote registrations: 3 emails and LinkedIn posts' }, { id:'dry', d:-3, t:'Dry run with speakers and test the tech' }],
+    'Field / dinner event':   [{ id:'invite', d:-28, t:'Send personal invites to 20–30 senior prospects' }],
+    'Own event / roundtable': [{ id:'invite', d:-28, t:'Personally invite the guest list and confirm a venue' }],
+    'Conference (attend)':    [{ id:'agenda', d:-14, t:'Map which target accounts are attending or speaking' }],
+    'Virtual summit':         [{ id:'promo',  d:-21, t:'Promote your session or booth to target accounts' }],
+  };
+  const tasksFor = type => [...BASE_TASKS, ...(TYPE_TASKS[type] || [])].sort((a, b) => a.d - b.d);
+  const relLabel = d => d < 0 ? (d % 7 === 0 ? `${-d / 7} week${d === -7 ? '' : 's'} before` : `${-d} day${d === -1 ? '' : 's'} before`) : `${d} day${d === 1 ? '' : 's'} after`;
+  const addDays = (date, k) => { const x = new Date(date); x.setDate(x.getDate() + k); return x; };
+  const fmtShort = d => d.toLocaleDateString(undefined, { day:'numeric', month:'short' });
+
+  // ---------- state ----------
+  let state = { currency: 'USD', events: [] };
+  try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} afterSave(); };
+
+  let view = 'all'; // all | completed | planned
+  let editingId = null;
+
+  // ---------- helpers ----------
+  const $ = s => document.querySelector(s);
+  const n = v => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
+  const has = v => v !== '' && v !== null && v !== undefined && isFinite(parseFloat(v));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+  const parseDate = s => { const [y,m,d] = String(s).split('-').map(Number); return new Date(y, (m||1)-1, d||1); };
+  const fmtDate = s => s ? parseDate(s).toLocaleDateString(undefined, { day:'numeric', month:'short', year:'numeric' }) : '';
+  const money = (v, compact = true) => {
+    try {
+      return new Intl.NumberFormat(state.currency === 'INR' ? 'en-IN' : undefined, {
+        style:'currency', currency: state.currency, minimumFractionDigits: 0,
+        maximumFractionDigits: compact && Math.abs(v) >= 10000 ? 1 : 0,
+        notation: compact && Math.abs(v) >= 10000 ? 'compact' : 'standard'
+      }).format(v);
+    } catch (e) { return Math.round(v).toLocaleString(); }
+  };
+  const mult = v => (isFinite(v) ? v.toFixed(1) : '0.0') + '×';
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // ---------- core math ----------
+  function calc(ev) {
+    const cost = n(ev.cSponsor) + n(ev.cTravel) + n(ev.cSwag) + n(ev.cOther);
+    const deal = n(ev.dealSize), win = n(ev.winRate) / 100, oppRate = n(ev.pOppRate) / 100;
+    const pOpps = n(ev.pMeetings) * oppRate;
+    const pPipeline = pOpps * deal;
+    const pRevenue = pPipeline * win;
+    const pMultiple = cost ? pPipeline / cost : 0;
+    const pRoi = cost ? (pRevenue - cost) / cost : 0;
+    const perMeetingValue = oppRate * deal * win;          // expected revenue per meeting
+    const breakEvenMeetings = perMeetingValue ? Math.ceil(cost / perMeetingValue) : null;
+    const cb = calib();
+    const pLikely = pPipeline * cb.k, pLow = pLikely * 0.7, pHigh = pLikely * 1.25;
+    const lMultiple = cost ? pLikely / cost : 0;
+
+    const hasActuals = ['aMeetings','aOpps','aPipeline','aWon'].some(k => has(ev[k]));
+    const aPipeline = n(ev.aPipeline), aWon = n(ev.aWon);
+    const aMultiple = cost ? aPipeline / cost : 0;
+    const aRoi = cost ? (aWon - cost) / cost : 0;
+    const costPerMeeting = n(ev.aMeetings) ? cost / n(ev.aMeetings) : null;
+    const accuracy = n(ev.pMeetings) && has(ev.aMeetings) ? n(ev.aMeetings) / n(ev.pMeetings) : null;
+
+    const isPast = ev.date && parseDate(ev.date) <= today();
+    return { cost, pOpps, pPipeline, pRevenue, pMultiple, pRoi, breakEvenMeetings, cb, pLikely, pLow, pHigh, lMultiple, hasActuals, aPipeline, aWon, aMultiple, aRoi, costPerMeeting, accuracy, isPast };
+  }
+
+  // How close users get to their planned meetings, across logged events (defaults to a conservative 85%)
+  function calib() {
+    const xs = state.events.filter(e => n(e.pMeetings) && has(e.aMeetings)).map(e => n(e.aMeetings) / n(e.pMeetings));
+    if (!xs.length) return { k: 0.85, n: 0 };
+    return { k: Math.max(0.4, Math.min(1.5, xs.reduce((a, b) => a + b, 0) / xs.length)), n: xs.length };
+  }
+
+  // Booking pace: assume meetings get booked between 6 weeks and 1 week out
+  function pace(ev) {
+    const target = n(ev.pMeetings); if (!ev.date || !target) return null;
+    const days = Math.round((parseDate(ev.date) - today()) / DAY); if (days < 0) return null;
+    const booked = n(ev.mBooked);
+    const expected = Math.max(0, Math.min(1, (42 - days) / 35)) * target;
+    let status = booked >= target ? 'done' : booked >= expected * 0.85 ? 'ok' : 'behind';
+    if (days > 42 && booked < target) status = 'early';
+    const perWeek = Math.max(1, Math.ceil((target - booked) / Math.max(1, days / 7)));
+    return { days, booked, target, expected: Math.ceil(expected), status, perWeek };
+  }
+
+  function taskStatus(ev) {
+    const ts = tasksFor(ev.type), done = ev.tasks || {}, base = ev.date ? parseDate(ev.date) : null, now = today();
+    let d = 0, late = 0, next = null;
+    ts.forEach(t => {
+      if (done[t.id]) { d++; return; }
+      const due = base ? addDays(base, t.d) : null;
+      const isLate = !!(due && due < now && !(base < now && t.d < 0));
+      if (isLate) late++;
+      if (!next) next = { ...t, due, late: isLate };
+    });
+    return { total: ts.length, done: d, late, next };
+  }
+
+  // Verdict based on pipeline multiple (pipeline ÷ cost). Common B2B rule of thumb: aim for ≥5× pipeline on event spend.
+  function verdict(ev, c) {
+    if (!c.cost) return { cls:'plan', label:'Add costs', text:'Enter the event costs to see a verdict.' };
+    if (c.hasActuals) {
+      const m = c.aMultiple;
+      if (m >= 5) return { cls:'good', label:'Go again', text:`It sourced ${mult(m)} its cost in pipeline. Book it again and consider a bigger presence.` };
+      if (m >= 3) return { cls:'warn', label:'Optimise', text:`${mult(m)} pipeline on cost is decent but under the 5× bar. Tighten pre-event outreach and follow-up before you renew.` };
+      return { cls:'bad', label:'Rethink', text:`Only ${mult(m)} pipeline on cost so far. Unless pipeline is still maturing, move this budget elsewhere.` };
+    }
+    if (!n(ev.pMeetings) || !n(ev.dealSize)) return { cls:'plan', label:'Planning', text:'Add expected meetings and deal size to forecast ROI.' };
+    const m = c.lMultiple, rng = `${money(c.pLow)}–${money(c.pHigh)}`;
+    if (m >= 5) return { cls:'good', label:'Worth it (forecast)', text:`Likely pipeline is ${rng}, about ${mult(m)} on cost. Worth the spend if you land at least ${c.breakEvenMeetings ?? '–'} meetings, your break-even.` };
+    if (m >= 3) return { cls:'warn', label:'Borderline (forecast)', text:`Likely pipeline is ${rng}, about ${mult(m)} on cost. Book more meetings before the event, or cut costs, to clear 5×.` };
+    return { cls:'bad', label:'Risky (forecast)', text:`Likely pipeline is ${rng}, only ${mult(m)} on cost. You'd need ${c.breakEvenMeetings ?? '–'} meetings just to break even on revenue.` };
+  }
+
+  // Repeat-visit hook: results due after the event, then 30/60/90-day pipeline check-ins
+  function dueCheckin(ev) {
+    if (!ev.date) return null;
+    const d = parseDate(ev.date), now = today();
+    if (d >= now) {
+      const days = Math.round((d - now) / DAY);
+      if (days > 42) return null;
+      const tk = taskStatus(ev), p = pace(ev);
+      if (tk.late) return { kind:'soon', text:`${tk.late} prep task${tk.late > 1 ? 's' : ''} overdue, ${days} days to go` };
+      if (p && p.status === 'behind') return { kind:'soon', text:`Behind on meetings: ${p.booked} of ${p.target} booked, ${days} days to go` };
+      return null;
+    }
+    const c = calc(ev);
+    if (!c.hasActuals) return { kind:'results', text:'Event is over. Log the actual results' };
+    const updated = ev.updatedAt ? new Date(ev.updatedAt) : d;
+    for (let i = CHECKINS.length - 1; i >= 0; i--) {
+      const due = new Date(d.getTime() + CHECKINS[i] * DAY);
+      if (now >= due && updated < due) return { kind:'checkin', text:`${CHECKINS[i]}-day check-in: update pipeline and closed-won` };
+    }
+    return null;
+  }
+
+
+  // ---------- event suggestions (curated list in events.js) ----------
+  const CATALOG = Array.isArray(window.OO_EVENTS) ? window.OO_EVENTS : [];
+  const NICHES = [['saas','SaaS'],['fintech','Fintech'],['edtech','Edtech'],['marketing','B2B marketing / martech'],['enterprise','Enterprise tech']];
+  const REGIONS = [['India','India'],['US','United States']];
+  const AUDIENCE = [['founders','Founders'],['marketing','Marketing leaders'],['sales','Sales & revenue'],['cxo','CXOs & enterprise IT'],['finance','Banks & financial institutions'],['education','Education buyers'],['investors','Investors']];
+  const labelOf = (list, k) => (list.find(x => x[0] === k) || [k, k])[1];
+  let editingProfile = false, showAllSuggest = false, draftProfile = null;
+
+  function evDateLabel(e) {
+    if (e.status === 'tba' || !e.start) {
+      const [y, m] = String(e.month || '').split('-').map(Number);
+      return y ? `Expected ${new Date(y, m - 1, 1).toLocaleDateString(undefined, { month:'short', year:'numeric' })} · dates TBA` : 'Dates TBA';
+    }
+    const a = parseDate(e.start), b = parseDate(e.end || e.start), mo = d => d.toLocaleDateString(undefined, { month:'short' });
+    if (a.getMonth() === b.getMonth()) return `${mo(a)} ${a.getDate()}${b.getDate() !== a.getDate() ? '–' + b.getDate() : ''}, ${a.getFullYear()}`;
+    return `${mo(a)} ${a.getDate()} – ${mo(b)} ${b.getDate()}, ${b.getFullYear()}`;
+  }
+  const sortKey = e => e.start ? parseDate(e.start).getTime() : e.month ? new Date(+e.month.slice(0, 4), +e.month.slice(5, 7) - 1, 15).getTime() : Infinity;
+  function isUpcoming(e) {
+    if (e.start) return parseDate(e.end || e.start) >= today();
+    if (e.month) { const [y, m] = e.month.split('-').map(Number); return new Date(y, m, 0) >= today(); }
+    return true;
+  }
+  function matches(p) {
+    return CATALOG.filter(isUpcoming).map(e => {
+      if (p.regions.length && !p.regions.includes(e.region)) return null;
+      const n1 = (e.niches || []).filter(x => p.niches.includes(x)), n2 = (e.audience || []).filter(x => p.audience.includes(x));
+      if (p.niches.length && !n1.length) return null;
+      // fit: any niche match counts once (so broad events don't outrank specialists), plus audience overlap, plus a small boost for confirmed dates
+      return { e, n1, n2, score: (n1.length ? 3 : 0) + n2.length + ({ confirmed: 0.5, reported: 0.25 }[e.status] || 0) };
+    }).filter(Boolean).sort((a, b) => b.score - a.score || sortKey(a.e) - sortKey(b.e));
+  }
+  const latestVerified = () => CATALOG.map(e => e.verified).filter(Boolean).sort().pop();
+
+
+  // ---------- routing ----------
+  const PAGES = {
+    overview: ['Overview', 'Your event program at a glance'],
+    discover: ['Discover', 'B2B events in your niche to attend or sponsor, verified by Orange Owl'],
+    pipeline: ['Pipeline', "Every event you're planning: countdown, booking pace and prep"],
+    results:  ['ROI & results', 'Every event ranked by pipeline sourced ÷ total cost'],
+    data:     ['Data & settings', 'Currency, Google Sheets sync and backups'],
+  };
+  let page = 'overview', q = '';
+  function route() {
+    const h = location.hash.slice(1);
+    if (h.startsWith('s=')) {
+      history.replaceState(null, '', location.pathname + location.search + '#overview');
+      unpackState(h.slice(2)).then(d => { if (d && Array.isArray(d.events)) offerImport(d, 'save link'); else throw 0; })
+        .catch(() => toast('That save link is damaged or incomplete'));
+    }
+    const alias = { events: 'results', upcoming: 'pipeline' };
+    page = PAGES[alias[h] || h] ? (alias[h] || h) : 'overview';
+    $('#about').hidden = !['overview', 'discover'].includes(page);
+    document.querySelectorAll('[data-page]').forEach(s => { s.hidden = s.dataset.page !== page; });
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  const daysTo = ev => Math.round((parseDate(ev.date) - today()) / DAY);
+  const isPlanned = ev => ev.date && !calc(ev).hasActuals && daysTo(ev) >= 0;
+  const isSoon = ev => ev.date && !calc(ev).hasActuals && daysTo(ev) >= 0 && daysTo(ev) <= 60;
+  const profile = () => state.profile || { niches: [], regions: [], audience: [] };
+  const PACE = { early:['plan','Early days'], ok:['good','On track'], behind:['bad','Behind'], done:['good','Target hit'] };
+  const STATUS = { confirmed:['good','Confirmed'], reported:['warn','Check dates'], tba:['plan','Dates TBA'] };
+  const ATTN = k => ({ results:0, checkin:1, soon:2 }[k]);
+
+  function attention(evs) {
+    return evs.map(x => ({ ...x, due: dueCheckin(x.ev) })).filter(x => x.due).sort((a, b) => ATTN(a.due.kind) - ATTN(b.due.kind));
+  }
+
+  // ---------- render ----------
+  function render() {
+    const evs = state.events.map(ev => ({ ev, c: calc(ev) }));
+    const [t, sub] = PAGES[page];
+    $('#pgTitle').textContent = t; $('#pgSub').textContent = sub;
+    document.title = page === 'overview' ? 'Orbit: Find B2B Events & Measure Event ROI, Free | by Orange Owl' : `${t} · Orbit`;
+    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page));
+    const att = attention(evs).length;
+    $('#cnt-overview').textContent = att || ''; $('#cnt-overview').className = 'count' + (att ? ' alert' : '');
+    $('#cnt-overview').style.display = att ? '' : 'none';
+    const doneN = evs.filter(x => x.c.hasActuals).length, pipeN = state.events.filter(isPlanned).length;
+    $('#cnt-results').textContent = doneN || ''; $('#cnt-results').style.display = doneN ? '' : 'none';
+    $('#cnt-pipeline').textContent = pipeN || ''; $('#cnt-pipeline').style.display = pipeN ? '' : 'none';
+    $('#currency').value = state.currency;
+    if (page === 'overview') renderOverview(evs);
+    if (page === 'results') renderEvents(evs);
+    if (page === 'pipeline') renderUpcoming();
+    if (page === 'discover') renderDiscover();
+    paintSync();
+  }
+
+  // ----- Overview -----
+  function renderOverview(evs) {
+    const box = $('#pg-overview');
+    if (!evs.length) {
+      box.innerHTML = `
+        <div class="hero"><div><h2>Find the B2B events worth your budget. Then prove they paid off.</h2><p>Orbit finds conferences and trade shows in your niche to attend or sponsor, keeps your event pipeline and prep on track, and measures real ROI, with no messy spreadsheets. Free, from Orange Owl.</p></div><span class="hero-mark"><svg class="orbit-mark" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7.5" transform="rotate(-25 20 20)" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="currentColor"/><circle cx="31.75" cy="10.4" r="3.3" fill="currentColor"/></svg></span></div>
+        <div class="panel">
+          <div class="panel-h"><div><h2>Get started</h2><p>Discover → Pipeline → Participate → Measure ROI</p></div></div>
+          <div class="steps3">
+            <div class="stepc"><div class="sn">1</div><h3>Discover events in your niche</h3><p>Pick your niche, region and buyers. See verified events to attend or sponsor.</p><a class="btn" href="#discover">Discover events</a></div>
+            <div class="stepc"><div class="sn">2</div><h3>Add one to your pipeline</h3><p>Get a go/no-go forecast, break-even meetings and a dated prep checklist in under a minute.</p><button class="btn secondary" data-add>Add your own event</button></div>
+            <div class="stepc"><div class="sn">3</div><h3>See it with sample data</h3><p>Explore a workspace with results, ROI rankings and pipeline tracking.</p><button class="btn secondary" data-sample>Load sample data</button></div>
+          </div>
+        </div>
+        ${suggestPanel(3)}`;
+      return;
+    }
+    const done = evs.filter(x => x.c.hasActuals), planned = evs.filter(x => !x.c.hasActuals);
+    const spend = done.reduce((s, x) => s + x.c.cost, 0), pipe = done.reduce((s, x) => s + x.c.aPipeline, 0);
+    const won = done.reduce((s, x) => s + x.c.aWon, 0), meetings = done.reduce((s, x) => s + n(x.ev.aMeetings), 0);
+    const plannedSpend = planned.reduce((s, x) => s + x.c.cost, 0);
+    const multTotal = spend ? pipe / spend : 0, roi = spend ? (won - spend) / spend : 0;
+
+    const att = attention(evs);
+    const attPanel = att.length ? `
+      <div class="panel">
+        <div class="panel-h"><div><h2>Needs attention</h2><p>${att.length} item${att.length > 1 ? 's' : ''} to update</p></div></div>
+        <div class="alist">${att.slice(0, 5).map(x => `
+          <div class="aitem"><span class="ic ${x.due.kind}"></span><div class="t"><b>${esc(x.ev.name)}</b> <span>· ${esc(x.due.text)}</span></div>
+          <button class="btn secondary sm" data-open="${x.ev.id}" data-tab="${x.due.kind === 'soon' ? 'prep' : 'results'}">${x.due.kind === 'soon' ? 'Review prep' : 'Update results'}</button></div>`).join('')}
+        </div>
+      </div>` : '';
+
+    const kpis = `
+      <div class="kpis">
+        <div class="kpi"><div class="l">Event spend</div><div class="v">${money(spend)}</div><div class="s">${done.length} completed · ${money(plannedSpend)} planned</div></div>
+        <div class="kpi"><div class="l">Pipeline sourced</div><div class="v">${money(pipe)}</div><div class="s">${spend ? `<b class="${multTotal >= 5 ? 'up' : 'down'}">${mult(multTotal)}</b> on spend · target 5×` : 'Log results to see this'}</div></div>
+        <div class="kpi"><div class="l">Closed-won revenue</div><div class="v">${money(won)}</div><div class="s">${spend ? `ROI <b class="${roi >= 0 ? 'up' : 'down'}">${Math.round(roi * 100)}%</b> on event spend` : '–'}</div></div>
+        <div class="kpi"><div class="l">Cost per meeting</div><div class="v">${meetings ? money(spend / meetings) : '–'}</div><div class="s">${meetings} qualified meetings held</div></div>
+      </div>`;
+
+    const soon = state.events.filter(isSoon).sort((a, b) => parseDate(a.date) - parseDate(b.date));
+    const upPanel = `
+      <div class="panel">
+        <div class="panel-h"><div><h2>Coming up</h2><p>Next 60 days</p></div><a class="btn link" href="#pipeline">Pipeline →</a></div>
+        ${soon.length ? `<div class="table-wrap"><table><thead><tr><th>Event</th><th class="hide-sm">Date</th><th>Meetings booked</th><th>Pace</th></tr></thead><tbody>
+          ${soon.slice(0, 5).map(ev => { const p = pace(ev), d = daysTo(ev); return `<tr class="click" data-open="${ev.id}" data-tab="prep">
+            <td><div class="ev-name">${esc(ev.name)}</div><div class="ev-meta">${d === 0 ? 'Today' : 'In ' + d + ' day' + (d > 1 ? 's' : '')}</div></td>
+            <td class="hide-sm nowrap">${fmtDate(ev.date)}</td>
+            <td>${p ? `<div class="barcell"><div class="bar"><i style="width:${Math.min(100, p.booked / p.target * 100)}%"></i></div><span class="num">${p.booked}/${p.target}</span></div>` : '<span class="muted">No target</span>'}</td>
+            <td>${p ? `<span class="tag ${PACE[p.status][0]}">${PACE[p.status][1]}</span>` : ''}</td></tr>`; }).join('')}
+          </tbody></table></div>` : `<div class="empty-row">No events in the next 60 days. <a href="#discover">Find one →</a></div>`}
+      </div>`;
+
+    const topRows = [...done].sort((a, b) => b.c.aMultiple - a.c.aMultiple).slice(0, 5);
+    const topPanel = `
+      <div class="panel">
+        <div class="panel-h"><div><h2>Top events by return</h2><p>Pipeline sourced ÷ total cost</p></div><a class="btn link" href="#results">All results →</a></div>
+        ${topRows.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Event</th><th class="num hide-sm">Pipeline</th><th class="num">Return</th><th>Verdict</th></tr></thead><tbody>
+          ${topRows.map((x, i) => { const v = verdict(x.ev, x.c); return `<tr class="click" data-open="${x.ev.id}">
+            <td><span class="rank ${i === 0 ? 'r1' : ''}">${i + 1}</span></td>
+            <td><div class="ev-name">${esc(x.ev.name)}</div><div class="ev-meta">${esc(x.ev.type)}</div></td>
+            <td class="num hide-sm">${money(x.c.aPipeline)}</td><td class="num"><b>${mult(x.c.aMultiple)}</b></td>
+            <td><span class="tag ${v.cls}">${v.label}</span></td></tr>`; }).join('')}
+          </tbody></table></div>` : `<div class="empty-row">Log results for a completed event to see returns here.</div>`}
+      </div>`;
+
+    box.innerHTML = attPanel + kpis +
+      `<div class="grid-2 row-gap">${upPanel}${insightsPanel(done)}</div>` +
+      `<div class="grid-2">${topPanel}${suggestPanel(3)}</div>`;
+  }
+
+  function insightsPanel(done) {
+    const items = [];
+    if (done.length >= 2) {
+      const byType = {};
+      done.forEach(x => { const t = x.ev.type; byType[t] = byType[t] || { cost: 0, pipe: 0 }; byType[t].cost += x.c.cost; byType[t].pipe += x.c.aPipeline; });
+      const types = Object.entries(byType).map(([t, v]) => ({ t, m: v.cost ? v.pipe / v.cost : 0 })).sort((a, b) => b.m - a.m);
+      const best = types[0], worst = types[types.length - 1];
+      if (types.length > 1) items.push(`<b>${esc(best.t)}</b> is your best format at ${mult(best.m)} pipeline on cost. <b>${esc(worst.t)}</b> trails at ${mult(worst.m)}.`);
+      else items.push(`All your logged events are <b>${esc(best.t)}</b>. Try another format next season to compare.`);
+      const withAcc = done.filter(x => x.c.accuracy !== null);
+      if (withAcc.length) {
+        const acc = withAcc.reduce((s, x) => s + x.c.accuracy, 0) / withAcc.length;
+        items.push(`You hit <b>${Math.round(acc * 100)}%</b> of planned meetings on average. ${acc < 0.8 ? 'Plan more conservatively, or book meetings earlier.' : acc > 1.2 ? 'You under-forecast, so consider bigger bets on proven events.' : 'Your forecasts are reliable.'}`);
+      }
+      const top = [...done].sort((a, b) => b.c.aMultiple - a.c.aMultiple)[0];
+      items.push(`Top performer: <b>${esc(top.ev.name)}</b> at ${mult(top.c.aMultiple)}. Lock in next year's slot early.`);
+    }
+    return `<div class="panel">
+      <div class="panel-h"><div><h2 class="ins-title"><img src="assets/orange-owl-mark.svg" alt="">Owl insights</h2><p>Patterns across your logged events</p></div></div>
+      ${items.length ? `<ul class="ins">${items.map(i => `<li><span>${i}</span></li>`).join('')}</ul>` : `<div class="empty-row">Log results for 2 or more events to unlock insights.</div>`}
+    </div>`;
+  }
+
+  // ----- Events -----
+  function renderEvents(evs) {
+    const done = evs.filter(x => x.c.hasActuals), planned = evs.filter(x => !x.c.hasActuals);
+    const counts = { all: evs.length, completed: done.length, planned: planned.length };
+    $('#evTabs').innerHTML = ['all', 'completed', 'planned'].map(t => `<button type="button" class="${view === t ? 'on' : ''}" data-view="${t}">${t[0].toUpperCase() + t.slice(1)}<span class="c">${counts[t]}</span></button>`).join('');
+    let rows = view === 'completed' ? done : view === 'planned' ? planned : evs;
+    if (q) rows = rows.filter(x => (x.ev.name + ' ' + x.ev.type).toLowerCase().includes(q));
+    rows = [...rows].sort((a, b) => {
+      if (a.c.hasActuals !== b.c.hasActuals) return a.c.hasActuals ? -1 : 1;
+      if (a.c.hasActuals) return b.c.aMultiple - a.c.aMultiple;
+      return parseDate(a.ev.date) - parseDate(b.ev.date);
+    });
+    const maxMult = Math.max(1, ...rows.map(x => x.c.hasActuals ? x.c.aMultiple : x.c.lMultiple));
+    let rank = 0;
+    const body = rows.map(x => {
+      const v = verdict(x.ev, x.c), m = x.c.hasActuals ? x.c.aMultiple : x.c.lMultiple, r = x.c.hasActuals ? ++rank : null;
+      return `<tr class="click" data-open="${x.ev.id}">
+        <td class="hide-sm">${r ? `<span class="rank ${r === 1 ? 'r1' : ''}">${r}</span>` : '<span class="rank" title="Planned">–</span>'}</td>
+        <td><div class="ev-name">${esc(x.ev.name)}</div><div class="ev-meta">${esc(x.ev.type)}</div></td>
+        <td class="nowrap hide-sm">${fmtDate(x.ev.date)}</td>
+        <td><span class="tag ${x.c.hasActuals ? 'info' : 'plan'}">${x.c.hasActuals ? 'Completed' : 'Planned'}</span></td>
+        <td class="num hide-sm">${money(x.c.cost)}</td>
+        <td class="num hide-sm">${x.c.hasActuals ? (n(x.ev.aMeetings) || '–') : `<span class="muted">${n(x.ev.pMeetings) || '–'}</span>`}</td>
+        <td class="num">${x.c.hasActuals ? money(x.c.aPipeline) : `<span class="muted">${money(x.c.pLikely)}</span>`}</td>
+        <td class="hide-sm" style="min-width:150px"><div class="barcell"><div class="bar ${x.c.hasActuals ? '' : 'dim'}"><i style="width:${Math.min(100, m / maxMult * 100)}%"></i></div><b class="num">${mult(m)}</b></div></td>
+        <td><span class="tag ${v.cls}">${v.label}</span></td>
+      </tr>`;
+    }).join('');
+    $('#evTable').innerHTML = rows.length ? `<table>
+      <thead><tr><th class="hide-sm">Rank</th><th>Event</th><th class="hide-sm">Date</th><th>Status</th><th class="num hide-sm">Cost</th><th class="num hide-sm">Meetings</th><th class="num">Pipeline</th><th class="hide-sm">Pipeline ÷ cost</th><th>Verdict</th></tr></thead>
+      <tbody>${body}</tbody></table>`
+      : `<div class="empty-row">${evs.length ? 'No events match.' : 'No events yet. <button class="btn sm" data-add>Create event</button>'}</div>`;
+  }
+
+  // ----- Upcoming -----
+  function renderUpcoming() {
+    const list = state.events.filter(isPlanned).sort((a, b) => parseDate(a.date) - parseDate(b.date));
+    const rows = list.map(ev => {
+      const p = pace(ev), tk = taskStatus(ev), d = daysTo(ev);
+      const next = tk.next ? `${esc(tk.next.t)}${tk.next.late ? ' · <span class="overdue">overdue</span>' : tk.next.due ? ` · <span class="muted">due ${fmtShort(tk.next.due)}</span>` : ''}` : '<span class="muted">All prep done</span>';
+      return `<tr>
+        <td><div class="ev-name">${esc(ev.name)}</div><div class="ev-meta">${esc(ev.type)} · ${fmtDate(ev.date)}</div></td>
+        <td class="nowrap"><b>${d === 0 ? 'Today' : d + ' day' + (d > 1 ? 's' : '')}</b></td>
+        <td style="min-width:210px">${p ? `<div class="barcell">
+            <div class="step"><button type="button" data-book="${ev.id}" data-delta="-1" aria-label="Remove a booked meeting">−</button><button type="button" data-book="${ev.id}" data-delta="1" aria-label="Add a booked meeting">+</button></div>
+            <div class="bar"><i style="width:${Math.min(100, p.booked / p.target * 100)}%"></i></div><span class="num"><b>${p.booked}</b>/${p.target}</span></div>
+            <div class="ev-meta" style="margin-top:4px">${p.status === 'done' ? 'Target hit' : p.status === 'behind' ? `Should be near ${p.expected}. Book ~${p.perWeek}/week` : `~${p.perWeek}/week keeps pace`}</div>`
+          : '<span class="muted">Set a meetings target</span>'}</td>
+        <td>${p ? `<span class="tag ${PACE[p.status][0]}">${PACE[p.status][1]}</span>` : ''}</td>
+        <td class="hide-sm" style="min-width:130px"><div class="barcell"><div class="bar"><i style="width:${tk.done / tk.total * 100}%"></i></div><span class="num">${tk.done}/${tk.total}</span></div>${tk.late ? `<div class="ev-meta overdue">${tk.late} overdue</div>` : ''}</td>
+        <td class="hide-sm" style="max-width:280px;font-size:13px">${next}</td>
+        <td class="right"><button class="btn secondary sm" data-open="${ev.id}" data-tab="prep">Open</button></td>
+      </tr>`;
+    }).join('');
+    $('#pg-upcoming').innerHTML = `<div class="panel">
+      <div class="panel-h"><div><h2>Event pipeline</h2><p>Log meetings with + as you book them. Pace assumes most meetings get booked between 6 weeks and 1 week out.</p></div><a class="btn secondary sm" href="#discover">+ Find more events</a></div>
+      ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Event</th><th>Countdown</th><th>Meetings booked</th><th>Pace</th><th class="hide-sm">Prep</th><th class="hide-sm">Next task</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : `<div class="empty-row">Your pipeline is empty. <a href="#discover">Discover events in your niche</a> or <button class="btn sm" data-add>Add your own event</button></div>`}
+    </div>`;
+  }
+
+  // ----- Discover -----
+  function suggestPanel(limit) {
+    if (!CATALOG.length) return '';
+    const list = matches(profile()).slice(0, limit);
+    return `<div class="panel">
+      <div class="panel-h"><div><h2>Events to attend or sponsor</h2><p>${state.profile ? 'Matched to your market' : 'Set your market for better matches'}</p></div><a class="btn link" href="#discover">Discover →</a></div>
+      ${list.length ? `<div class="table-wrap"><table><tbody>${list.map(({ e }) => `<tr>
+        <td><div class="ev-name">${esc(e.name)}</div><div class="ev-meta">${esc(evDateLabel(e))} · ${esc(e.city)}</div></td>
+        <td class="right">${state.events.some(x => x.srcId === e.id) ? '<span class="tag good">In pipeline</span>' : `<span class="pick"><button class="btn secondary sm" data-sg-add="${esc(e.id)}" data-as="attend">Attend</button><button class="btn secondary sm" data-sg-add="${esc(e.id)}" data-as="sponsor">Sponsor</button></span>`}</td></tr>`).join('')}</tbody></table></div>`
+        : '<div class="empty-row">No upcoming matches. Widen your market on the Discover page.</div>'}
+    </div>`;
+  }
+
+  function renderDiscover() {
+    const p = profile();
+    const group = (title, key, list) => `<div class="fgroup"><h3>${title}</h3>${list.map(([k, l]) =>
+      `<label class="check"><input type="checkbox" data-filter="${key}" value="${k}" ${p[key].includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
+    $('#discFilters').innerHTML = `<div class="panel-h"><div><h2>Your market</h2><p>Saved in this browser</p></div>${(p.niches.length + p.regions.length + p.audience.length) ? '<button class="btn link sm" data-filter-clear>Clear</button>' : ''}</div>
+      ${group('Niche', 'niches', NICHES)}${group('Region', 'regions', REGIONS)}${group('Buyers', 'audience', AUDIENCE)}`;
+    const list = matches(p);
+    const rows = list.map(({ e, n1, n2 }) => {
+      const st = STATUS[e.status] || STATUS.reported, added = state.events.some(x => x.srcId === e.id);
+      const fit = [...n1.map(k => labelOf(NICHES, k)), ...n2.map(k => labelOf(AUDIENCE, k))];
+      return `<tr>
+        <td class="nowrap"><b>${esc(evDateLabel(e).replace(' · dates TBA', ''))}</b></td>
+        <td style="min-width:300px"><div class="ev-name">${esc(e.name)}</div><div class="take">${esc(e.take)}</div></td>
+        <td class="hide-sm" style="min-width:130px">${esc(e.city)}<div class="ev-meta">${e.region === 'US' ? 'United States' : esc(e.region)}${e.size ? ' · ' + esc(e.size) : ''}</div></td>
+        <td class="hide-sm">${fit.length ? `<div class="chipline">${fit.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : '<span class="muted">–</span>'}</td>
+        <td><span class="tag ${st[0]}">${st[1]}</span><div><a href="${esc(e.source)}" target="_blank" rel="noopener" style="font-size:12px">Source ↗</a></div></td>
+        <td class="right">${added ? '<span class="tag good">In pipeline</span>' : `<span class="pick"><button class="btn sm" data-sg-add="${esc(e.id)}" data-as="attend" title="Add to pipeline as an attendee">+ Attend</button><button class="btn secondary sm" data-sg-add="${esc(e.id)}" data-as="sponsor" title="Add to pipeline as a sponsor or exhibitor">+ Sponsor</button></span>`}</td>
+      </tr>`;
+    }).join('');
+    $('#discResults').innerHTML = `<div class="panel-h"><div><h2>${list.length} upcoming event${list.length === 1 ? '' : 's'}</h2><p>Curated by Orange Owl · list checked ${fmtDate(latestVerified())}</p></div>
+      <span style="font-size:12.5px"><a href="mailto:growth@orangeowl.marketing?subject=Event%20suggestion">Suggest an event</a> · <a href="https://orangeowlmarketing.substack.com/" target="_blank" rel="noopener">Get new picks by email ↗</a></span></div>
+      ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Event</th><th class="hide-sm">Location</th><th class="hide-sm">Fit</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : '<div class="empty-row">No upcoming events match. Try removing a filter.</div>'}`;
+  }
+
+  // ---------- record panel ----------
+  const form = $('#form');
+  const fields = ['name','type','date','cSponsor','cTravel','cSwag','cOther','pMeetings','pOppRate','dealSize','winRate','mBooked','aMeetings','aOpps','aPipeline','aWon','notes'];
+  let draftTasks = {}, touched = new Set(), draftSrc = null;
+
+  function setTab(tab) {
+    document.querySelectorAll('#recTabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    form.querySelectorAll('[data-pane]').forEach(f => { f.hidden = f.dataset.pane !== tab; });
+    $('.drawer-b').scrollTop = 0;
+  }
+
+  function openDrawer(id, prefill, tab) {
+    editingId = id || null;
+    const ev = id ? state.events.find(e => e.id === id) : null;
+    const last = state.events[state.events.length - 1] || {};
+    form.reset();
+    fields.forEach(f => {
+      const el = form.elements[f];
+      if (ev) el.value = ev[f] ?? '';
+      else if (['dealSize', 'winRate'].includes(f) && last[f]) el.value = last[f];
+    });
+    if (!ev) form.elements.winRate.value ||= 20;
+    draftSrc = ev ? ev.srcId || null : (prefill && prefill.srcId) || null;
+    if (prefill) ['name', 'type', 'date', 'notes'].forEach(k => { if (prefill[k] != null) form.elements[k].value = prefill[k]; });
+    draftTasks = { ...(ev && ev.tasks || {}) };
+    touched = new Set(ev ? ['pMeetings', 'pOppRate'].filter(k => has(ev[k])) : []);
+    if (ev) $('#presetHint').textContent = "Your best guess. You'll compare it against what really happened.";
+    else applyPreset();
+    renderChecklist();
+    $('#drawerTitle').textContent = ev ? ev.name : prefill ? prefill.name : 'New event';
+    $('#drawerCrumb').textContent = ev ? `Events · ${ev.type}` : 'Events · New';
+    $('#deleteBtn').style.visibility = ev ? 'visible' : 'hidden';
+    updateVerdict();
+    setTab(tab || (ev && calc(ev).isPast ? 'results' : 'details'));
+    $('#scrim').classList.add('on'); $('#drawer').classList.add('on');
+    setTimeout(() => { const f = form.querySelector('fieldset:not([hidden]) input'); if (f) f.focus(); }, 220);
+  }
+  function applyPreset() {
+    const type = form.elements.type.value, p = PRESETS[type]; if (!p) return;
+    ['pMeetings', 'pOppRate'].forEach(k => { if (!touched.has(k)) form.elements[k].value = p[k]; });
+    $('#presetHint').textContent = `Preset for ${type.toLowerCase()}: about ${p.pMeetings} meetings at ${p.pOppRate}% meeting → opportunity. These are starting assumptions, so change them to match your data.`;
+  }
+  function renderChecklist() {
+    const date = form.elements.date.value, base = date ? parseDate(date) : null, now = today();
+    const ts = tasksFor(form.elements.type.value);
+    $('#checklist').innerHTML = ts.map(t => {
+      const due = base ? addDays(base, t.d) : null, done = !!draftTasks[t.id];
+      const late = !done && due && due < now && !(base < now && t.d < 0);
+      return `<label class="task ${done ? 'done' : ''} ${late ? 'late' : ''}"><input type="checkbox" data-task="${t.id}" ${done ? 'checked' : ''}><span class="t">${esc(t.t)}</span><span class="due">${due ? (late ? 'Overdue · ' : '') + fmtShort(due) : relLabel(t.d)}</span></label>`;
+    }).join('');
+    $('#prepCount').textContent = `${ts.filter(t => draftTasks[t.id]).length}/${ts.length}`;
+  }
+  function closeDrawer() { $('#scrim').classList.remove('on'); $('#drawer').classList.remove('on'); }
+  function readForm() { const o = {}; fields.forEach(f => o[f] = form.elements[f].value.trim()); return o; }
+
+  function updateVerdict() {
+    const ev = readForm(), c = calc(ev), v = verdict(ev, c), a = c.hasActuals;
+    $('#verdictBox').innerHTML = `<div class="verdict ${v.cls}">
+      <div><span class="tag ${v.cls}">${v.label}</span><div class="vt">${v.text}</div></div>
+      <div class="stats">
+        <div><small>Total cost</small><strong>${money(c.cost, false)}</strong></div>
+        <div><small>${a ? 'Actual' : 'Likely'} pipeline</small><strong>${money(a ? c.aPipeline : c.pLikely)}</strong></div>
+        <div><small>${a ? 'Cost / meeting' : 'Break-even'}</small><strong>${a ? (c.costPerMeeting !== null ? money(c.costPerMeeting) : '–') : (c.breakEvenMeetings != null ? c.breakEvenMeetings + ' mtgs' : '–')}</strong></div>
+      </div>
+      ${!a && c.pPipeline ? `<div class="range">${c.cb.n ? `Adjusted to ${Math.round(c.cb.k * 100)}% of plan: your average meeting hit rate across ${c.cb.n} logged event${c.cb.n > 1 ? 's' : ''}.` : 'Adjusted to 85% of plan for now. Once you log results, it uses your own hit rate.'} Full plan: ${money(c.pPipeline)}.</div>` : ''}
+    </div>`;
+  }
+
+  function saveEvent() {
+    const data = { ...readForm(), tasks: { ...draftTasks }, srcId: draftSrc || undefined };
+    if (!data.name || !data.date) { setTab('details'); setTimeout(() => form.reportValidity(), 0); return; }
+    if (editingId) {
+      const i = state.events.findIndex(e => e.id === editingId);
+      state.events[i] = { ...state.events[i], ...data, updatedAt: new Date().toISOString() };
+    } else {
+      state.events.push({ id: uid(), ...data, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+    }
+    save(); closeDrawer(); render(); toast('Event saved');
+  }
+
+  // ---------- data in/out ----------
+  function download(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 500);
+  }
+  function exportCsv() {
+    const cols = ['name','type','date','cost','pMeetings','pPipeline','aMeetings','aOpps','aPipeline','aWon','pipelineMultiple','roiPct','notes'];
+    const rows = state.events.map(ev => { const c = calc(ev); return [ev.name, ev.type, ev.date, c.cost, ev.pMeetings, Math.round(c.pPipeline), ev.aMeetings, ev.aOpps, ev.aPipeline, ev.aWon, c.hasActuals ? c.aMultiple.toFixed(2) : '', c.hasActuals ? Math.round(c.aRoi * 100) : '', ev.notes]; });
+    const csv = [cols, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    download('event-roi.csv', csv, 'text/csv');
+  }
+
+  function sampleData() {
+    const iso = d => { const x = new Date(); x.setDate(x.getDate() + d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+    const base = { dealSize: 18000, winRate: 22, pOppRate: 30 };
+    const mk = (o, ago) => ({ id: uid(), ...base, ...o, createdAt: new Date().toISOString(), updatedAt: new Date(Date.now() + (ago ?? 0) * DAY).toISOString() });
+    state.events = [
+      mk({ name:'SaaS Growth Summit', type:'Trade show / booth', date: iso(-120), cSponsor:22000, cTravel:6500, cSwag:3000, cOther:4000, pMeetings:40, aMeetings:34, aOpps:12, aPipeline:216000, aWon:54000, notes:'Pre-booked 20 meetings via ABM. The booth near the coffee bar worked well' }, -10),
+      mk({ name:'CFO Roundtable Dinner', type:'Field / dinner event', date: iso(-75), cSponsor:4500, cTravel:800, cSwag:400, cOther:1200, pMeetings:10, aMeetings:11, aOpps:6, aPipeline:126000, aWon:36000, notes:'Small room, high intent' }, -50),
+      mk({ name:'FinTech World Expo', type:'Sponsorship', date: iso(-45), cSponsor:30000, cTravel:5000, cSwag:4500, cOther:3000, pMeetings:35, aMeetings:14, aOpps:3, aPipeline:48000, aWon:0, notes:'Mostly students and vendors' }, -40),
+      mk({ name:'Webinar: AP Audit Playbook', type:'Webinar', date: iso(-20), cSponsor:0, cTravel:0, cSwag:600, cOther:1500, pMeetings:8, aMeetings:6, aOpps:2, aPipeline:36000, aWon:0 }, -18),
+      mk({ name:'B2B Marketing Leaders Conf', type:'Conference (attend)', date: iso(9), cSponsor:2400, cTravel:3200, cSwag:0, cOther:1500, pMeetings:12, mBooked:5, tasks:{ goal:true, tal:true, outreach:true, slots:true } }),
+      mk({ name:'Enterprise Tech Week', type:'Trade show / booth', date: iso(60), cSponsor:35000, cTravel:9000, cSwag:5000, cOther:6000, pMeetings:30, mBooked:2, tasks:{ goal:true } }),
+    ];
+    save(); render(); toast('Sample data loaded. Clear it anytime in Data & settings');
+  }
+
+  let tt;
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+
+  // two-step confirm (works where browser dialogs are blocked)
+  function armed(btn, label, fn) {
+    if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.orig; fn(); return; }
+    btn.dataset.orig = btn.textContent; btn.dataset.armed = '1'; btn.textContent = label;
+    setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.orig; } }, 3500);
+  }
+
+  // ---------- portable state, save links, Google Sheets sync ----------
+  const portable = () => ({ v: 1, savedAt: new Date().toISOString(), currency: state.currency, events: state.events, profile: state.profile });
+  const localIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const fmtWhen = iso => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const ago = iso => { const sec = (Date.now() - new Date(iso)) / 1000; if (sec < 45) return 'just now'; if (sec < 3600) return Math.round(sec / 60) + ' min ago'; if (sec < 86400) return Math.round(sec / 3600) + ' h ago'; return fmtWhen(iso); };
+
+  async function copyText(text, input) {
+    try { await navigator.clipboard.writeText(text); toast('Copied'); }
+    catch (e) { if (input) { input.select(); try { document.execCommand('copy'); toast('Copied'); return; } catch (e2) {} } toast('Select the text and copy it manually'); }
+  }
+
+  // Save links: state is deflated and base64url-encoded into the URL hash (never sent to any server)
+  const b64u = buf => { let bin = ''; new Uint8Array(buf).forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  async function packState(obj) {
+    const stream = new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return b64u(await new Response(stream).arrayBuffer());
+  }
+  async function unpackState(str) {
+    let b = str.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+    const bytes = Uint8Array.from(atob(b), ch => ch.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return JSON.parse(await new Response(stream).text());
+  }
+  async function makeLink() {
+    if (!('CompressionStream' in window)) { toast("This browser can't create save links. Use Download backup instead."); return; }
+    if (!state.events.length) { toast('Add some events first'); return; }
+    const url = location.href.split('#')[0] + '#s=' + await packState(portable());
+    $('#linkBox').innerHTML = `<div class="linkbox">
+      <div class="row"><input id="linkOut" readonly value="${esc(url)}" aria-label="Save link"><button class="btn secondary" id="copyLink" type="button">Copy link</button></div>
+      <div class="row" style="flex-wrap:wrap;align-items:center;gap:10px"><a class="btn" href="${esc(url)}" draggable="true" title="Drag to your bookmarks bar">★ Events ${esc(fmtDate(localIso()))}</a><span class="note">Drag this button to your bookmarks bar, or copy the link and bookmark it or email it to yourself.</span></div>
+      <p class="note">This link is a snapshot of your ${state.events.length} event${state.events.length === 1 ? '' : 's'}. Create a new one after you make changes. Anyone with the link can see these events, so share it with care.</p>
+      ${url.length > 30000 ? '<p class="note warn">This link is very long. For this much data, Google Sheets sync is more reliable.</p>' : ''}
+    </div>`;
+  }
+
+  // Importing from a save link or Google Sheet
+  let pending = null;
+  function offerImport(data, src) {
+    if (JSON.stringify(data.events) === JSON.stringify(state.events)) { toast(`Already up to date with your ${src}`); return; }
+    if (!state.events.length) { applyImport(data, src); return; }
+    pending = { data, src }; paintBanner(); window.scrollTo(0, 0);
+  }
+  function applyImport(d, src) {
+    state.events = d.events || []; if (d.currency) state.currency = d.currency; if (d.profile) state.profile = d.profile;
+    pending = null; paintBanner(); save(); render(); toast(`Loaded ${state.events.length} events from your ${src}`);
+  }
+  function paintBanner() {
+    const d = pending && pending.data;
+    $('#banner').innerHTML = d ? `<div class="banner"><div><b>Load ${d.events.length} event${d.events.length === 1 ? '' : 's'} from your ${esc(pending.src)}?</b>
+      <span class="muted">${d.savedAt ? 'Saved ' + esc(fmtWhen(d.savedAt)) + '. ' : ''}This replaces the ${state.events.length} event${state.events.length === 1 ? '' : 's'} in this browser.</span></div>
+      <div class="r"><button class="btn secondary" data-import-no>Keep current</button><button class="btn" data-import-yes>Load events</button></div></div>` : '';
+  }
+
+  // Google Sheets sync via the user's own Apps Script web app
+  const SYNC_KEY = 'oo-event-roi-sync-v1';
+  let sync = null; try { sync = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null'); } catch (e) {}
+  const saveSync = () => { try { sync ? localStorage.setItem(SYNC_KEY, JSON.stringify(sync)) : localStorage.removeItem(SYNC_KEY); } catch (e) {} };
+  let syncState = 'idle', syncTimer = null;
+  const cellSafe = v => (typeof v === 'string' && /^[=+\-@]/.test(v) ? ' ' + v : v);
+  const numOrBlank = v => (has(v) ? n(v) : '');
+  function sheetRows() {
+    const head = ['Event', 'Type', 'Date', 'Status', 'Total cost', 'Planned meetings', 'Likely pipeline', 'Meetings booked', 'Meetings held', 'Opportunities', 'Pipeline sourced', 'Closed-won', 'Pipeline ÷ cost', 'ROI %', 'Verdict', 'Notes'];
+    return [head, ...state.events.map(ev => {
+      const c = calc(ev), v = verdict(ev, c);
+      return [ev.name, ev.type, ev.date, c.hasActuals ? 'Completed' : 'Planned', c.cost, numOrBlank(ev.pMeetings), Math.round(c.pLikely), numOrBlank(ev.mBooked),
+        numOrBlank(ev.aMeetings), numOrBlank(ev.aOpps), numOrBlank(ev.aPipeline), numOrBlank(ev.aWon),
+        c.hasActuals ? +c.aMultiple.toFixed(2) : '', c.hasActuals ? Math.round(c.aRoi * 100) : '', v.label, ev.notes || ''].map(cellSafe);
+    })];
+  }
+  async function sheetCall(action, extra, cfg) {
+    cfg = cfg || sync;
+    let r;
+    try { r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ secret: cfg.secret, action, ...(extra || {}) }) }); }
+    catch (e) { throw new Error("Couldn't reach your sheet. Check the Web app URL and your connection."); }
+    let j; try { j = await r.json(); } catch (e) { throw new Error('Your sheet gave no valid reply. Check the URL and that access is set to "Anyone".'); }
+    if (!j.ok) throw new Error(j.error || 'Sync failed');
+    return j;
+  }
+  async function pushNow() {
+    if (!sync) return;
+    clearTimeout(syncTimer); syncState = 'busy'; paintSync();
+    try { await sheetCall('push', { state: portable(), rows: sheetRows() }); sync.lastAt = new Date().toISOString(); sync.lastError = ''; syncState = 'ok'; }
+    catch (e) { sync.lastError = e.message; syncState = 'err'; }
+    saveSync(); paintSync();
+  }
+  function afterSave() {
+    if (!sync) { paintSync(); return; }
+    clearTimeout(syncTimer); syncState = 'busy'; paintSync();
+    syncTimer = setTimeout(pushNow, 1200);
+  }
+  async function pullNow(btn, quiet) {
+    if (btn) btn.disabled = true;
+    try {
+      const j = await sheetCall('pull');
+      if (!j.state || !Array.isArray(j.state.events)) { if (!quiet) toast('Your sheet has no Orbit data yet'); return; }
+      offerImport(j.state, 'Google Sheet');
+    } catch (e) { if (!quiet) toast(e.message); }
+    finally { if (btn) btn.disabled = false; }
+  }
+  function paintSync() {
+    const chip = $('#saveChip'); if (!chip) return;
+    let cls = '', txt = 'Saved in this browser';
+    if (sync) {
+      if (syncState === 'busy') { cls = 'busy'; txt = 'Syncing to Google Sheets…'; }
+      else if (sync.lastError) { cls = 'err'; txt = 'Google Sheets sync failed'; }
+      else { cls = 'ok'; txt = 'Synced to Google Sheets' + (sync.lastAt ? ' · ' + ago(sync.lastAt) : ''); }
+    }
+    chip.className = 'savechip ' + cls; chip.querySelector('span').textContent = txt;
+    if (page !== 'data') return;
+    $('#syncStatus').innerHTML = sync
+      ? (sync.lastError ? `<span class="status err"><i></i>${esc(sync.lastError)}</span>`
+        : `<span class="status ok"><i></i>Connected${sync.sheet ? ' to “' + esc(sync.sheet) + '”' : ''}${sync.lastAt ? ' · last synced ' + ago(sync.lastAt) : ''}</span>`)
+      : '<span class="status"><i></i>Not connected</span>';
+    if (!$('#syncActs').querySelector('[data-armed]')) {
+      $('#syncActs').innerHTML = sync
+        ? '<button class="btn secondary" data-sync-now>Sync now</button><button class="btn secondary" data-sync-pull>Restore from sheet</button><button class="btn link" data-sync-off>Disconnect</button>'
+        : '<button class="btn" data-sync-setup>Connect Google Sheets</button>';
+    }
+  }
+  function openSheets() {
+    $('#gsPreview').textContent = $('#gsCode').textContent.trim();
+    $('#gsUrl').value = sync ? sync.url : ''; $('#gsSecret').value = sync ? sync.secret : ''; $('#gsErr').textContent = '';
+    $('#sheetsModal').classList.add('on');
+  }
+  async function connectSheets() {
+    const url = $('#gsUrl').value.trim(), secret = $('#gsSecret').value, err = $('#gsErr'), btn = $('#gsConnect');
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { err.textContent = 'Paste the Web app URL from Apps Script. It starts with https://script.google.com/'; return; }
+    if (!secret) { err.textContent = 'Enter the passphrase you set as SECRET in the script.'; return; }
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Connecting…';
+    try {
+      const j = await sheetCall('ping', {}, { url, secret });
+      sync = { url, secret, sheet: j.sheet || '', lastAt: '', lastError: '' }; saveSync();
+      $('#sheetsModal').classList.remove('on');
+      if (state.events.length) { await pushNow(); toast('Connected. Your events are now in Google Sheets'); }
+      else { toast('Connected to Google Sheets'); await pullNow(null, true); }
+      paintSync();
+    } catch (e) { err.textContent = e.message; }
+    finally { btn.disabled = false; btn.textContent = 'Connect & sync'; }
+  }
+
+  // ---------- interactions ----------
+  document.addEventListener('click', e => {
+    if (e.target.id === 'sheetsModal' || e.target.closest('[data-close-modal]')) { $('#sheetsModal').classList.remove('on'); return; }
+    if (e.target.closest('[data-sync-setup]')) { openSheets(); return; }
+    if (e.target.closest('[data-sync-now]')) { pushNow().then(() => toast(sync && !sync.lastError ? 'Synced to Google Sheets' : 'Sync failed')); return; }
+    const pl = e.target.closest('[data-sync-pull]'); if (pl) { pullNow(pl); return; }
+    const off = e.target.closest('[data-sync-off]');
+    if (off) { armed(off, 'Click again to disconnect', () => { sync = null; syncState = 'idle'; saveSync(); paintSync(); toast('Disconnected. Your sheet keeps its data'); }); return; }
+    if (e.target.closest('[data-import-yes]') && pending) { applyImport(pending.data, pending.src); return; }
+    if (e.target.closest('[data-import-no]')) { pending = null; paintBanner(); return; }
+    if (e.target.id === 'makeLink') { makeLink(); return; }
+    if (e.target.id === 'copyLink') { copyText($('#linkOut').value, $('#linkOut')); return; }
+    if (e.target.id === 'copyScript') { copyText($('#gsCode').textContent.trim()); return; }
+    if (e.target.id === 'gsConnect') { connectSheets(); return; }
+    const tabBtn = e.target.closest('#recTabs [data-tab]'); if (tabBtn) { setTab(tabBtn.dataset.tab); return; }
+    if (e.target.closest('[data-filter-clear]')) { state.profile = { niches: [], regions: [], audience: [] }; save(); render(); return; }
+    const sa = e.target.closest('[data-sg-add]');
+    if (sa) {
+      const ce = CATALOG.find(x => x.id === sa.dataset.sgAdd);
+      if (ce) openDrawer(null, { name: ce.name, type: sa.dataset.as === 'sponsor' ? 'Sponsorship' : 'Conference (attend)', srcId: ce.id,
+        date: ce.start || (ce.month ? ce.month + '-01' : ''),
+        notes: `${ce.start ? '' : `Placeholder date: official dates not announced (${evDateLabel(ce)}). Update when confirmed. `}${ce.city}. Source: ${ce.source}` });
+      return;
+    }
+    const bk = e.target.closest('[data-book]');
+    if (bk) { const ev = state.events.find(x => x.id === bk.dataset.book); if (ev) { ev.mBooked = String(Math.max(0, n(ev.mBooked) + Number(bk.dataset.delta))); save(); render(); } return; }
+    const open = e.target.closest('[data-open]'); if (open) { openDrawer(open.dataset.open, null, open.dataset.tab); return; }
+    if (e.target.closest('[data-add]')) { openDrawer(); return; }
+    const v = e.target.closest('[data-view]'); if (v) { view = v.dataset.view; render(); return; }
+    const smp = e.target.closest('[data-sample]');
+    if (smp) { if (state.events.length) armed(smp, 'Click again to replace events', sampleData); else sampleData(); return; }
+    if (e.target.closest('[data-export-csv]')) exportCsv();
+  });
+  document.addEventListener('change', e => {
+    const f = e.target.closest('[data-filter]');
+    if (f) { const p = profile(), arr = p[f.dataset.filter], i = arr.indexOf(f.value); f.checked ? (i < 0 && arr.push(f.value)) : (i >= 0 && arr.splice(i, 1)); state.profile = p; save(); render(); }
+  });
+  $('#evSearch').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); renderEvents(state.events.map(ev => ({ ev, c: calc(ev) }))); });
+  $('#closeDrawer').onclick = closeDrawer;
+  $('#cancelBtn').onclick = closeDrawer;
+  $('#scrim').onclick = closeDrawer;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); $('#sheetsModal').classList.remove('on'); } });
+  form.addEventListener('input', e => { if (['pMeetings', 'pOppRate'].includes(e.target.name)) touched.add(e.target.name); updateVerdict(); });
+  form.elements.type.addEventListener('change', () => { if (!editingId) applyPreset(); renderChecklist(); updateVerdict(); });
+  form.elements.date.addEventListener('change', renderChecklist);
+  $('#checklist').addEventListener('change', e => { const id = e.target.dataset.task; if (!id) return; draftTasks[id] = e.target.checked; renderChecklist(); });
+  form.addEventListener('submit', e => { e.preventDefault(); saveEvent(); });
+  $('#saveBtn').onclick = saveEvent;
+  $('#deleteBtn').onclick = e => {
+    if (!editingId) return;
+    armed(e.currentTarget, 'Click again to delete', () => {
+      state.events = state.events.filter(x => x.id !== editingId); save(); closeDrawer(); render(); toast('Event deleted');
+    });
+  };
+  $('#currency').onchange = e => { state.currency = e.target.value; save(); render(); toast('Currency updated'); };
+  $('#exportJson').onclick = () => download('event-roi-backup.json', JSON.stringify(state, null, 2), 'application/json');
+  $('#importBtn').onclick = () => $('#importFile').click();
+  $('#importFile').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => { const d = JSON.parse(t); if (!Array.isArray(d.events)) throw 0; state = { currency: d.currency || 'USD', events: d.events, profile: d.profile }; save(); render(); toast('Backup imported'); })
+      .catch(() => toast('That file is not a valid backup')).finally(() => e.target.value = '');
+  };
+  $('#resetBtn').onclick = e => armed(e.currentTarget, 'Click again to clear all', () => { state.events = []; save(); render(); toast('All events cleared'); });
+
+  window.addEventListener('hashchange', route);
+  route();
+  setInterval(paintSync, 60000);
+  if (sync && !state.events.length) pullNow(null, true);   // new device: pull from the connected sheet
+
+})();
+</script>
+</body>
+</html>
